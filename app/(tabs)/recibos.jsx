@@ -1,4 +1,3 @@
-// app/(tabs)/recibos.jsx
 
 import React, { useState } from 'react';
 import { View, Text, FlatList, Image, TouchableOpacity, Modal, StyleSheet } from 'react-native';
@@ -10,7 +9,6 @@ const ReceiptModal = ({ isVisible, expense, onClose }) => {
   if (!expense) return null;
   const pagador = PARTICIPANTS.find(p => p.id === expense.paidBy)?.name || 'N/A';
   
-  // 20. Modal muestra datos del gasto [cite: 47]
   return (
     <Modal visible={isVisible} onRequestClose={onClose} transparent animationType="slide">
       <View style={styles.modalOverlay}>
@@ -18,7 +16,6 @@ const ReceiptModal = ({ isVisible, expense, onClose }) => {
           <Text style={styles.modalTitle}>{expense.description}</Text>
           <Text>Pagó: {pagador} | Participantes: {expense.participants.length}</Text>
           <Text style={styles.modalAmount}>Monto: ${expense.amount.toFixed(2)}</Text>
-          {/* 19. Click en recibo abre modal con imagen grande [cite: 47] */}
           <Image source={{ uri: expense.receiptUri }} style={styles.fullReceiptImage} />
           <TouchableOpacity onPress={onClose} style={styles.closeModalButton}>
             <Text style={{ color: 'white', fontWeight: 'bold' }}>Cerrar Galería</Text>
@@ -39,7 +36,7 @@ export default function RecibosScreen() {
     setIsModalVisible(true);
   };
   
-  // 18. Galería muestra grid de recibos (fotos) [cite: 47]
+
   return (
     <View style={styles.container}>
       <Text style={styles.screenTitle}>Galería de Recibos</Text>

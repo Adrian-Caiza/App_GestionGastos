@@ -1,4 +1,3 @@
-// app/(tabs)/balance.jsx
 
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
@@ -12,7 +11,6 @@ export default function BalanceScreen() {
   
   const getParticipantName = (id) => PARTICIPANTS.find(p => p.id === id)?.name || id;
 
-  // 15. Muestra balances en pantalla "Balance" [cite: 41]
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.headerTitle}>Balance de Cuentas</Text>
@@ -28,7 +26,6 @@ export default function BalanceScreen() {
             <View key={index} style={styles.debtItem}>
               <Text style={{ fontWeight: '600' }}>{debt.from} debe a {debt.to}</Text>
               <Text style={styles.debtAmount}>${debt.amount.toFixed(2)}</Text>
-              {/* Aquí iría el botón "Marcar pagado" */}
             </View>
           ))
         )}
@@ -36,11 +33,11 @@ export default function BalanceScreen() {
 
       {/* Algoritmo de División - Muestra de Cálculo */}
       <View style={styles.algorithmBox}>
-        <Text style={styles.algorithmTitle}>Algoritmo de División</Text>
-        <Text style={styles.algorithmText}>Promedio por persona: **${averagePerPerson.toFixed(2)}**</Text> 
+        <Text style={styles.algorithmTitle}>Desgloce de gastos</Text>
+        <Text style={styles.algorithmText}>Promedio por persona: $ {averagePerPerson.toFixed(2)} </Text> 
         <Text style={{ marginTop: 10, fontWeight: '600' }}>Gasto Total por Persona:</Text>
         {Array.from(totalSpent.entries()).map(([id, spent]) => (
-          <Text key={id} style={styles.algorithmText}>{getParticipantName(id)} gastó: **${spent.toFixed(2)}**</Text>
+          <Text key={id} style={styles.algorithmText}>{getParticipantName(id)} gastó:  ${spent.toFixed(2)} </Text>
         ))}
       </View>
     </ScrollView>

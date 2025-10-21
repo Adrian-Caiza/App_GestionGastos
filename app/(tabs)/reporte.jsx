@@ -1,10 +1,8 @@
-// app/(tabs)/reporte.jsx
-
 import React from 'react';
 import { View, Text, Button, StyleSheet, Alert, ScrollView, TouchableOpacity } from 'react-native';
 import { useExpenses } from '../../context/ExpenseContext';
 import { calculateBalances } from '../../utils/balanceCalculator';
-import { generateAndSharePdf } from '../../utils/pdfGenerator'; // Se implementará a continuación
+import { generateAndSharePdf } from '../../utils/pdfGenerator'; 
 import { FontAwesome } from '@expo/vector-icons';
 
 export default function ReporteScreen() {

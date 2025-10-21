@@ -1,40 +1,36 @@
-// utils/pdfGenerator.js
-
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
-import * as FileSystem from 'expo-file-system/legacy'; // Necesario para leer archivos locales
+import * as FileSystem from 'expo-file-system/legacy'; 
 import { calculateBalances } from './balanceCalculator';
 import { PARTICIPANTS } from '../constants/participants';
 import { Alert } from 'react-native';
 
-/**
- * Convierte el URI local de la imagen del recibo a una cadena Base64
- * y lo adjunta al objeto de gasto.
- */
-const embedReceiptsInExpenses = async (expenses) => {
-  const embeddedExpenses = [];
-  for (const expense of expenses) {
-    if (expense.receiptUri) {
-      try {
-        // Lee el archivo local y lo codifica como Base64
-        const base64 = await FileSystem.readAsStringAsync(expense.receiptUri, {
-          encoding: FileSystem.EncodingType.Base64,
-        });
-        // Crea la URL de datos para incrustar en HTML
-        expense.base64Image = `data:image/jpeg;base64,${base64}`;
-      } catch (error) {
-        console.error(`Error al leer el recibo para ${expense.description}:`, error);
-        expense.base64Image = null; // En caso de error, no incrustar imagen
-      }
+
+  const embedReceiptsInExpenses = async (expenses) => {
+    const embeddedExpenses = [];
+    for (const expense of expenses) {
+      if (expense.receiptUri) {
+          try {
+
+  
+            const base64 = await FileSystem.readAsStringAsync(expense.receiptUri, {
+            encoding: 'base64', 
+          });
+          
+          expense.base64Image = `data:image/jpeg;base64,${base64}`;
+        } catch (error) {
+          console.error(`Error al leer el recibo para ${expense.description}. ¿Archivo borrado?:`, error);
+          expense.base64Image = null; 
+        }
+      }
+      embeddedExpenses.push(expense);
     }
-    embeddedExpenses.push(expense);
-  }
-  return embeddedExpenses;
-};
+    return embeddedExpenses;
+  };
 
 
 const generateHtml = (expenses, balances) => {
-  // Ahora cada gasto en 'expenses' tiene 'base64Image'
+  
   const expensesHtml = expenses.map(e => `
     <div class="expense-item">
         <h3>${e.description} - $${e.amount.toFixed(2)}</h3>
